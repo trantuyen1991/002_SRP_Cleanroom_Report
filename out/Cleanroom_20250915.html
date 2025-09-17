@@ -1,0 +1,135 @@
+<!-- HTML template placeholder -->
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <title>BÁO CÁO PHÒNG SẠCH - Phòng A101</title>
+  <script src="./echarts.min.js"></script>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <h1>BÁO CÁO PHÒNG SẠCH - Phòng A101</h1>
+  <div class="meta">
+    Ngày: 15/09/2025 • Phòng: A101 (ISO 7) • Ca: Sáng
+  </div>
+
+  <!-- <div class="kpi-grid">
+    <div class="kpi">
+      <div class="label">Nhiệt độ (°C) — min / avg / max</div>
+      <div class="value">20.8 / 21.5 / 22.1</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Độ ẩm RH (%) — min / avg / max</div>
+      <div class="value">48 / 51 / 54</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Chênh áp (Pa) — min / avg / max</div>
+      <div class="value">12 / 15 / 16</div>
+    </div>
+  </div> -->
+    <div class="kpi-grid">
+        <div class="kpi temp">
+            <img src="../data/icon/temp.png" class="kpi-icon">
+            <div>
+                <div class="label">Nhiệt độ (°C) — min / avg / max</div>
+                <div class="value">20.8 / 21.5 / 22.1</div>
+            </div>
+        </div>
+
+        <div class="kpi hum">
+            <img src="../data/icon/hum.png" class="kpi-icon">
+            <div>
+                <div class="label">Độ ẩm RH (%) — min / avg / max</div>
+                <div class="value">48 / 51 / 54</div>
+            </div>
+        </div>
+
+        <div class="kpi dp">
+            <img src="../data/icon/dp.png" class="kpi-icon">
+            <div>
+                <div class="label">Chênh áp (Pa) — min / avg / max</div>
+                <div class="value">12 / 15 / 16</div>
+            </div>
+        </div>
+    </div>
+
+  <div class="chart" id="chart_temp"></div>
+  <div class="note">Giới hạn tham chiếu nhiệt độ: 20.0–22.0 °C.</div>
+
+  <div class="chart" id="chart_hum"></div>
+  <div class="note">Giới hạn tham chiếu độ ẩm: 45–55 %RH.</div>
+
+  <div class="page-break"></div>
+  <div class="chart" id="chart_dp"></div>
+  <div class="note">Giới hạn chênh áp: ≥ 15 Pa so với hành lang.</div>
+
+  <h2 class="table-title">Bảng dữ liệu theo giờ</h2>
+  <div class="table-wrap"><table><thead><tr><th>Giờ</th><th>Nhiệt độ (°C)</th><th>Độ ẩm (%RH)</th><th>Chênh áp (Pa)</th></tr></thead><tbody>
+<tr><td>07:00</td><td>20.8</td><td>48</td><td>16</td></tr>
+<tr><td>08:00</td><td>21.2</td><td>50</td><td>15</td></tr>
+<tr><td>09:00</td><td>21.0</td><td>51</td><td>15</td></tr>
+<tr><td>10:00</td><td>21.5</td><td>52</td><td>14</td></tr>
+<tr><td>11:00</td><td>21.9</td><td>53</td><td>13</td></tr>
+<tr><td>12:00</td><td>22.1</td><td>54</td><td>12</td></tr>
+<tr><td>13:00</td><td>22.0</td><td>52</td><td>14</td></tr>
+<tr><td>14:00</td><td>21.7</td><td>50</td><td>16</td></tr>
+<tr><td>15:00</td><td>21.4</td><td>49</td><td>16</td></tr>
+</tbody></table></div>
+
+  <h2 class="table-title">Sự kiện cảnh báo</h2>
+  <div class="table-wrap"><table><thead><tr><th>Thời điểm</th><th>Thông số</th><th>Mô tả</th></tr></thead><tbody>
+<tr><td>10:00</td><td>Pressure</td><td class='bad'>14 Pa < 15 Pa</td></tr>
+<tr><td>11:00</td><td>Pressure</td><td class='bad'>13 Pa < 15 Pa</td></tr>
+<tr><td>12:00</td><td>Temp</td><td class='bad'>22.1°C ngoài [20.0-22.0]</td></tr>
+<tr><td>12:00</td><td>Pressure</td><td class='bad'>12 Pa < 15 Pa</td></tr>
+<tr><td>13:00</td><td>Pressure</td><td class='bad'>14 Pa < 15 Pa</td></tr>
+</tbody></table></div>
+
+  <script>
+    const X = ["07:00", "08:00", "09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00"];
+    const TEMP = [20.8, 21.2, 21.0, 21.5, 21.9, 22.1, 22.0, 21.7, 21.4];
+    const HUM = [48.0, 50.0, 51.0, 52.0, 53.0, 54.0, 52.0, 50.0, 49.0];
+    const DP = [16.0, 15.0, 15.0, 14.0, 13.0, 12.0, 14.0, 16.0, 16.0];
+
+    const TEMP_SP = {min:20.0, max:22.0};
+    const HUM_SP = {min:45, max:55};
+    const DP_SP = {min:15};
+
+    function makeLineOpts(title, yName, x, y, bands) {
+      const opts = {
+        animation:false,
+        title:{ text:title, left:'center' },
+        tooltip:{ trigger:'axis' },
+        grid:{ left:50, right:20, bottom:40, top:50 },
+        xAxis:{ type:'category', data:x },
+        yAxis:{ type:'value', name:yName },
+        series:[{ type:'line', data:y, smooth:true }]
+      };
+      if (bands) {
+        opts.series.push({
+          name:'Setpoint',
+          type:'line',
+          data: x.map(()=> bands.mid ?? bands.min ?? null),
+          lineStyle:{ type:'dashed' }
+        });
+      }
+      return opts;
+    }
+
+    const c1 = echarts.init(document.getElementById('chart_temp'));
+    c1.setOption(makeLineOpts('Nhiệt độ theo giờ', '°C', X, TEMP, {min:TEMP_SP.min, max:TEMP_SP.max, mid:(TEMP_SP.min+TEMP_SP.max)/2}));
+
+    const c2 = echarts.init(document.getElementById('chart_hum'));
+    c2.setOption(makeLineOpts('Độ ẩm theo giờ', '%RH', X, HUM, {min:HUM_SP.min, max:HUM_SP.max, mid:(HUM_SP.min+HUM_SP.max)/2}));
+
+    const c3 = echarts.init(document.getElementById('chart_dp'));
+    c3.setOption(makeLineOpts('Chênh áp theo giờ', 'Pa', X, DP, {min:DP_SP.min, mid:DP_SP.min}));
+
+    let finished = 0;
+    [c1,c2,c3].forEach(c => c.on('finished', () => {
+      finished++;
+      if (finished === 3) { requestAnimationFrame(() => { window._report_ready = true; }); }
+    }));
+  </script>
+</body>
+</html>

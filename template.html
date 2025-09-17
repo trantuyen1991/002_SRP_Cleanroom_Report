@@ -1,0 +1,67 @@
+<!-- HTML template placeholder -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>[[TITLE]]</title>
+  <script src="../echarts.min.js"></script>
+  <script src="../sampleData.js"></script>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <h1>[[TITLE]]</h1>
+  <div class="meta">
+    <!--  • Shift: [[SHIFT]] -->
+    Date: [[REPORT_DATE]] • ROOM: [[ROOM_NAME]] (GRADE: [[ROOM_CLASS]])
+  </div>
+  
+  <div class="kpi-grid">
+    <div class="kpi temp">
+      <img src="../data/icon/temp.png" class="kpi-icon">
+      <div>
+        <div class="label">Temperature (°C)</div>
+        <div class="label">"min / avg / max"</div>
+        <div class="value">[[TEMP_MIN]] / [[TEMP_AVG]] / [[TEMP_MAX]] </div>
+      </div>
+    </div>
+  
+    <div class="kpi hum">
+      <img src="../data/icon/hum.png" class="kpi-icon">
+      <div>
+        <div class="label">Humidity (%RH)</div>
+        <div class="label">"min / avg / max"</div>
+        <div class="value">[[HUM_MIN]] / [[HUM_AVG]] / [[HUM_MAX]]</div>
+      </div>
+    </div>
+  
+    <div class="kpi dp">
+      <img src="../data/icon/dp.png" class="kpi-icon">
+      <div>
+        <div class="label">Dif-Pressure (Pa)</div>
+        <div class="label">"min / avg / max"</div>
+        <div class="value">[[DP_MIN]] / [[DP_AVG]] / [[DP_MAX]]</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="chart" id="chart_temp"></div>
+  
+  <h2 class="table-title">Data Table</h2>
+  <div class="table-wrap">[[DATA_TABLE]]</div>
+  
+  <h2 class="table-title">Events Table</h2>
+  <div class="table-wrap">[[ALARM_TABLE]]</div>
+
+  <script>
+    const X = [[X_JSON]];
+    const TEMP = [[TEMP_JSON]];
+    const HUM = [[HUM_JSON]];
+    const DP = [[DP_JSON]];
+
+    const TEMP_SP = {min:[[TEMP_MIN_SP]], max:[[TEMP_MAX_SP]]};
+    const HUM_SP = {min:[[HUM_MIN_SP]], max:[[HUM_MAX_SP]]};
+    const DP_SP = {min:[[DP_MIN_SP]]};
+  </script>
+  <script src="../script.js" defer></script>
+</body>
+</html>
